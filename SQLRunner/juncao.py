@@ -32,4 +32,6 @@ def hash_join(varre_a,varre_b, i, j):
                 yield linha + par
 
                 
-                
+# custo em páginas: B(a) + |a| · B(b)
+# laço de DENTRO: relê b inteira para cada linha de a
+             
