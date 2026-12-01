@@ -64,3 +64,14 @@ python -m pytest testes -v
 ```bash
 python3 -m pytest testes -v
 ```
+
+- abrir no sql
+```bash
+python minidb.py .\demo.db
+```
+
+- sair do modo interativo do sql
+```bash
+exit
+quit
+```
