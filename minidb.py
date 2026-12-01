@@ -26,6 +26,8 @@ def main():
 
         for linha in sys.stdin:
             comando = linha.strip()
+            if comando.lower().rstrip(";") in ("exit","quit"):
+                break
             if not comando or comando.startswith("--"):
                 continue
             try:
