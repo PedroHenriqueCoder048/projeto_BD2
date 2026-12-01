@@ -41,6 +41,26 @@ pip install -r requirements.txt
 
 - Rodar na minha máquina 
 
+**Windows (PowerShell)**
+```powershell
+Remove-Item demo.db -ErrorAction SilentlyContinue
+Get-Content demo_join.sql | python minidb.py demo.db 2>$null
 ```
-python minidb.py dados.db
+
+**Linux / macOS**
+```bash
+rm -f demo.db
+python3 minidb.py demo.db < demo_join.sql 2>/dev/null
+```
+
+- Testes
+
+**Windows (PowerShell)**
+```powershell
+python -m pytest testes -v
+```
+
+**Linux / macOS**
+```bash
+python3 -m pytest testes -v
 ```

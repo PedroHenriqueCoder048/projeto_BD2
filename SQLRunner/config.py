@@ -294,7 +294,7 @@ class BPlusTree:
 
 
 
-# Busca por intervalo.
-print("Intervalo 25 a 70:")
-for key, reference in tree.range_search(25, 70):
-    print(key, "->", reference)
+# # Busca por intervalo.
+# print("Intervalo 25 a 70:")
+# for key, reference in tree.range_search(25, 70):
+#     print(key, "->", reference)

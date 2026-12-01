@@ -2,7 +2,7 @@ import os
 import struct
 
 from .juncao import hash_join, laco_aninhado
-ALGORITMO_JUNCAO = {"hash": hash_join, "laco": laco_aninhado}
+ALGORITMOS_JUNCAO = {"hash": hash_join, "laco": laco_aninhado}
 
 class ErroSintaxe(Exception):
     pass
@@ -406,17 +406,17 @@ def _executa_juncao(arvore, catalogo, cache):
         raise NotImplementedError("WHERE junto com JOIN ainda não é suportado")
 
     # --- execução ---
-    nome_algoritmo = os.environ.get("MINIDB_JUNCAO", "hash")
-    if nome_algoritmo not in ALGORITMOS_JUNCAO:
-        raise NotImplementedError(f"algoritmo de junção {nome_algoritmo} não existe (use hash ou laco)")
-    algoritmo = ALGORITMOS_JUNCAO[nome_algoritmo]
+    nome_ALGORITMOS = os.environ.get("MINIDB_JUNCAO", "hash")
+    if nome_ALGORITMOS not in ALGORITMOS_JUNCAO:
+        raise NotImplementedError(f"ALGORITMOS de junção {nome_ALGORITMOS} não existe (use hash ou laco)")
+    ALGORITMOS = ALGORITMOS_JUNCAO[nome_ALGORITMOS]
     def varre_a():
         return le_registros(cache, primeira_a, esquema_a)
 
     def varre_b():
         return le_registros(cache, primeira_b, esquema_b)
 
-    registros = list(algoritmo(varre_a, varre_b, i, j))
+    registros = list(ALGORITMOS(varre_a, varre_b, i, j))
     return _formata(registros)
 
 

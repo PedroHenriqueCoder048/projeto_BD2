@@ -1,0 +1,13 @@
+﻿CREATE TABLE a (x INT, nome CHAR(10));
+CREATE TABLE b (y INT, cidade CHAR(10));
+INSERT INTO a VALUES (1, 'ana');
+INSERT INTO a VALUES (2, 'bia');
+INSERT INTO a VALUES (3, 'caio');
+INSERT INTO b VALUES (1, 'belem');
+INSERT INTO b VALUES (3, 'maraba');
+SELECT * FROM a JOIN b ON a.x = b.y;
+SELECT * FROM a JOIN b ON b.y = a.x;
+SELECT * FROM a JOIN nada ON a.x = nada.y;
+SELECT * FROM a JOIN b ON a.zzz = b.y;
+SELECT * FROM a JOIN b ON a.x = b.cidade;
+SELECT * FROM a WHERE x = 2;
