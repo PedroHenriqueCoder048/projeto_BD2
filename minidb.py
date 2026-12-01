@@ -4,6 +4,16 @@ import sys
 from SQLRunner.config import Database, Cache
 from SQLRunner.sqlrunner import Catalogo, ErroSemantico, ErroSintaxe, analisa, executa
 
+MSG_INIT_DB = """\
+==========================
+MiniDb - Modo Interativo
+Regras de uso :
+    ° Digite um comando SQL por linha
+      Exemplo : SELECT * FROM tabela;
+    ° Para sair digite "exit" ou "quit"
+==========================
+"""
+PROMPT = "MiniDb> "
 
 def main():
     if len(sys.argv) != 2:
@@ -24,9 +34,19 @@ def main():
         cache = Cache(database)
         catalogo = Catalogo(cache)
 
-        for linha in sys.stdin:
+        interativo = sys.stdin.isatty()
+        
+        if interativo:
+            print(MSG_INIT_DB, file=saida, flush=True)
+
+        while True:
+            if interativo:
+                print(PROMPT, end="", file=saida, flush=True)
+            linha = sys.stdin.readline()
+            if not linha:
+                break
             comando = linha.strip()
-            if comando.lower().rstrip(";") in ("exit","quit"):
+            if comando.lower().rstrip(";") in ("exit", "quit"):
                 break
             if not comando or comando.startswith("--"):
                 continue
